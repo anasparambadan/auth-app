@@ -1,0 +1,16 @@
+:root {
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+
+  --background: #f8fafc;
+  --white: #ffffff;
+
+  --border-color: #e5e7eb;
+
+  --danger: #ef4444;
+
+  --radius: 10px;
+}

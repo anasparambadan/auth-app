@@ -1,0 +1,26 @@
+.register-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1.2rem;
+}
+
+.name-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.name-group > * {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .name-group {
+    flex-direction: column;
+  }
+
+  .name-group > * {
+    width: 100%;
+  }
+}

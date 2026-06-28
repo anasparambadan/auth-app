@@ -1,0 +1,62 @@
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+.auth-layout__left {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 2rem;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+
+  color: white;
+}
+
+.auth-layout__branding {
+  max-width: 400px;
+}
+
+.auth-layout__branding h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.auth-layout__branding p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.auth-layout__right {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 2rem;
+
+  background: white;
+}
+
+@media (max-width: 768px) {
+  .auth-layout {
+    flex-direction: column;
+  }
+
+  .auth-layout__left {
+    display: none;
+  }
+
+  .auth-layout__right {
+    min-height: 100vh;
+  }
+}
