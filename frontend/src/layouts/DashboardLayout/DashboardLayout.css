@@ -1,0 +1,19 @@
+.dashboard-layout {
+
+  display: flex;
+
+}
+
+
+.dashboard-main {
+
+  flex: 1;
+
+}
+
+
+.dashboard-main main {
+
+  padding: 2rem;
+
+}

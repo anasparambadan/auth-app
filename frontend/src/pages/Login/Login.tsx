@@ -1,12 +1,17 @@
 import { useFormik } from "formik";
 import * as Yup from "yup";
-
+import { authService } from "../../services/auth.service";
 import AuthLayout from "../../layouts/AuthLayout";
 import AuthCard from "../../components/AuthCard";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
+import { useDispatch } from "react-redux";
+import { setCredentials } from "../../redux/slices/authSlice";
+import { Link, useNavigate } from "react-router-dom"
+import { showSuccess, showError } from "../../utils/toast";
 
 import "./Login.css";
+import "../../styles/auth.css"
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -19,6 +24,10 @@ const validationSchema = Yup.object({
 });
 
 const Login = () => {
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate()
+
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -27,9 +36,27 @@ const Login = () => {
 
     validationSchema,
 
-    onSubmit: (values) => {
-      console.log("Login data:", values);
-    },
+    onSubmit: async (values) => {
+      try {
+        const data = await authService.login(values);
+
+        dispatch(setCredentials({
+          user: data.user,
+          token: data.token,
+        }));
+
+        localStorage.setItem("user", JSON.stringify(data.user));
+        localStorage.setItem("token", data.token);
+
+        showSuccess("Login successful 🎉");
+        navigate("/dashboard")
+
+
+      } catch (error: any) {
+        console.log(error);
+        // showError(error.response?.data?.message || "Login failed");
+      }
+    }
   });
 
   return (
@@ -67,6 +94,12 @@ const Login = () => {
           <Button type="submit">
             Login
           </Button>
+          <p className="auth-switch">
+            Don't have an account?{" "}
+            <Link to="/register">
+              Register
+            </Link>
+          </p>
 
         </form>
       </AuthCard>

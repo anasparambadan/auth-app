@@ -1,4 +1,4 @@
-import { useState } from "react"
+
 import AuthCard from "../../components/AuthCard"
 import Button from "../../components/Button"
 import Input from "../../components/Input"
@@ -6,6 +6,12 @@ import AuthLayout from "../../layouts/AuthLayout"
 import "./Register.css"
 import { useFormik } from "formik"
 import * as Yup from "yup"
+import { useDispatch } from "react-redux";
+import { setCredentials } from "../../redux/slices/authSlice";
+import { Link, useNavigate } from "react-router-dom"
+import "../../styles/auth.css"
+import { authService } from "../../services/auth.service"
+import { showSuccess,showError } from "../../utils/toast"
 
 const validationSchema = Yup.object({
   firstName: Yup.string().required("First name is required").min(2, "First name must be at least 2 characters"),
@@ -18,6 +24,8 @@ const validationSchema = Yup.object({
 
 
 const Register = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate()
 
   const formik = useFormik({
     initialValues: {
@@ -30,9 +38,17 @@ const Register = () => {
     validationSchema,
     onSubmit: async (values, { setSubmitting }) => {
       try {
-        console.log("Register data:", values);
-        console.log("Submitting form...", formik)
+        const data = await authService.register(values);
+        console.log("User registered successfully:", data);
+        dispatch(setCredentials({
+          user: data.user,
+          token: data.token
+        }));
 
+        localStorage.setItem("user", JSON.stringify(data.user));
+        localStorage.setItem("token", data.token);
+        showSuccess("Account created successfully 🎉")
+        navigate('/dashboard')
         setTimeout(() => {
           setSubmitting(false);
         }, 1000);
@@ -40,6 +56,7 @@ const Register = () => {
       } catch (error) {
         console.log(error);
         setSubmitting(false);
+        // showError("Registration failed!")
       }
     }
   })
@@ -116,6 +133,12 @@ const Register = () => {
           <Button type="submit" disabled={formik.isSubmitting}>
             {formik.isSubmitting ? "Registering..." : "Register"}
           </Button>
+          <p className="auth-switch">
+            Already have an account?{" "}
+            <Link to="/login">
+              Login
+            </Link>
+          </p>
 
 
         </form>

@@ -1,0 +1,24 @@
+.profile-card {
+
+  background: white;
+
+  padding: 2rem;
+
+  border-radius: var(--radius);
+
+  max-width: 500px;
+
+}
+
+
+.profile-info {
+
+  margin-top: 1.5rem;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: .8rem;
+
+}
